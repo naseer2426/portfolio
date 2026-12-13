@@ -1,4 +1,6 @@
-import { GithubProject, listPortfolioReadyProjects } from "@/api/github";
+import fallback from "@/config/projects-fallback.json";
+import { unstable_cache } from "next/cache";
+import { listPortfolioReadyProjects } from "@/api/github";
 import { fetchPlaylistVideos } from "@/api/youtube";
 import { IntroSection } from "@/sections/intro";
 import { MusicSection } from "@/sections/music";
@@ -44,28 +46,23 @@ export const metadata: Metadata = {
   ],
 }
 
-type HomeData = {
-  projects: GithubProject[]
-  videoIds: string[]
-}
-
-async function fetchHomeData(): Promise<HomeData> {
-  const projects = await listPortfolioReadyProjects()
-  const videoIds = await fetchPlaylistVideos()
-  return {
-    projects: projects.data || [],
-    videoIds: videoIds
-  }
-}
+export const revalidate = 3600;
+const getProjects = unstable_cache(listPortfolioReadyProjects, ["portfolio-projects-raw"], { revalidate: 3600 });
 
 export default async function Home() {
-  const { projects, videoIds } = await fetchHomeData()
+  const [projects, videos] = await Promise.all([
+    getProjects().catch((error) => {
+      console.warn("Using saved GitHub projects", error.message);
+      return fallback;
+    }),
+    fetchPlaylistVideos(),
+  ]);
+
   return (
     <>
       <IntroSection />
       <ProjectsSection projects={projects} />
-      <MusicSection videoIds={videoIds} />
+      <MusicSection videos={videos} />
     </>
-
   );
 }

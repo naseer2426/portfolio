@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 
-const nunito = Nunito({
-  weight: ["400", "500", "700"],
-  variable: "--font-nunito",
-  display: "swap",
-  subsets: ["latin"],
-});
+import "@fontsource-variable/manrope";
+import "./portfolio.css";
+import { SignatureLoader } from "@/components/ui/signature-loader";
+import { Header } from "@/components/ui/header";
+import { ArrowUp } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Naseer's Portfolio",
@@ -23,10 +21,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${nunito.variable}`}
-      >
-        {children}
+      <body>
+        <div className="portfolio" id="top">
+          <div className="wrap">
+            <SignatureLoader />
+            <Header />
+            <main>{children}</main>
+            <footer>
+              Naseer Ahmed Khan
+              <a href="#top">Back to top <ArrowUp size={16} /></a>
+            </footer>
+          </div>
+        </div>
         <Analytics />
         <SpeedInsights />
       </body>

@@ -1,18 +1,5 @@
-import type { ReactNode } from 'react';
-import { Nunito_Sans } from 'next/font/google';
+import "./blog.css";
 
-const font = Nunito_Sans({
-    weight: ['300', '700'],
-    subsets: ['latin'],
-    display: 'swap',
-});
-
-export default function BlogLayout({ children }: { children: ReactNode }) {
-    return (
-        <section className={`${font.className}`}>
-            {children}
-        </section>
-    );
+export default function BlogLayout({ children }: { children: React.ReactNode }) {
+  return <div className="journal">{children}</div>;
 }
-
-

@@ -1,3 +1,5 @@
+import { visit } from 'unist-util-visit';
+import type { MdxJsxFlowElement } from 'mdast-util-mdx-jsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -53,6 +55,23 @@ export function getAllPostsMeta(): PostMeta[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+// Preserve static media attributes before next-mdx-remote removes JS expressions.
+function mediaAttributes() {
+  return (tree: Parameters<typeof visit>[0]) => {
+    visit(tree, 'mdxJsxFlowElement', (node: MdxJsxFlowElement) => {
+      if (node.name !== 'Video' && node.name !== 'Image') return;
+      for (const attr of node.attributes) {
+        if (attr.type !== 'mdxJsxAttribute' || !attr.value || typeof attr.value === 'string') continue;
+        const statement = attr.value.data?.estree?.body[0];
+        if (statement?.type !== 'ExpressionStatement' || statement.expression.type !== 'Literal') continue;
+        const value = statement.expression.value;
+        if ((attr.name === 'src' || attr.name === 'alt') && typeof value === 'string') attr.value = value;
+        if ((attr.name === 'loop' || attr.name === 'playsInline') && value === true) attr.value = null;
+      }
+    });
+  };
+}
+
 export async function getPostBySlug(slug: string) {
   const filePath = path.join(contentDir, `${slug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
@@ -65,7 +84,7 @@ export async function getPostBySlug(slug: string) {
     components: MDXComponents as any,
     options: {
       mdxOptions: {
-        remarkPlugins: [remarkGfm],
+        remarkPlugins: [remarkGfm, mediaAttributes],
         rehypePlugins: [rehypeSlug, rehypeAutolinkHeadings],
         format: 'mdx',
       },

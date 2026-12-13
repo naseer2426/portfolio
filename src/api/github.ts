@@ -1,3 +1,4 @@
+import fallback from "@/config/projects-fallback.json";
 import { Octokit } from "@octokit/rest";
 import * as emoji from 'node-emoji'
 
@@ -11,47 +12,47 @@ const octokit = new Octokit({
 
 export type GithubProject = {
     title: string;
+    stars: number;
     description: string | null;
     images?: string[];
     projectLink: string | null;
     githubLink: string;
-    tags?: string[];
 }
 
-export type ListProjectsResp = {
-    data?: GithubProject[];
-}
-
-export async function listPortfolioReadyProjects():Promise<ListProjectsResp> {
-  
+export async function listPortfolioReadyProjects(): Promise<GithubProject[]> {
     const { data } = await octokit.rest.search.repos({
-        q:`${PORTFOLIO_READY_TOPIC} in:topics user:${USERNAME}`,
+        q: `${PORTFOLIO_READY_TOPIC} in:topics user:${USERNAME}`,
         per_page: 100,
     });
 
-    let projects:GithubProject[] = []
+    const projects: GithubProject[] = [];
+    let rateLimited = false;
     for (const repo of data.items) {
-        const { data: languages } = await octokit.rest.repos.listLanguages({
-            owner: USERNAME,
-            repo: repo.name,
-        });
-        const topics = repo.topics?.filter((topic) => topic !== PORTFOLIO_READY_TOPIC) || [];
-        const tags = topics.concat(Object.keys(languages));
+        const saved = fallback.find(project => project.githubLink === repo.html_url);
+        let images = saved?.images ?? [];
 
-        const imageUrls = await getRepositoryReadmeImages(USERNAME, repo.name, repo.default_branch);
+        // Search has its own quota. Keep fresh stars even when the other API calls are limited.
+        if (!rateLimited) {
+            try {
+                images = await getRepositoryReadmeImages(USERNAME, repo.name, repo.default_branch);
+            } catch (error) {
+                const status = error instanceof Error && "status" in error ? error.status : null;
+                rateLimited = status === 403 || status === 429;
+                console.warn("Using saved project details for", repo.name, status);
+            }
+        }
 
         projects.push({
+            stars: repo.stargazers_count,
             title: emoji.emojify(repo.name),
-            description: emoji.emojify(repo.description? repo.description : ""),
+            description: emoji.emojify(repo.description ?? ""),
             projectLink: repo.homepage,
             githubLink: repo.html_url,
-            tags: tags,
-            images: imageUrls,
+            images,
         });
     }
-    return {data: projects};
+    return projects;
 }
-
 
 export async function getRepositoryReadmeImages(owner: string, repo: string, defaultBranch: string):Promise<string[]> {
     const { data } = await octokit.rest.repos.getReadme({
@@ -73,5 +74,5 @@ function getFullImageUrl(owner: string, repo: string, path: string, defaultBranc
     if (path.startsWith("http")) {
         return path;
     }
-    return `https://github.com/${owner}/${repo}/blob/${defaultBranch}/${path}?raw=true`;
+    return `https://raw.githubusercontent.com/${owner}/${repo}/${defaultBranch}/${path}`;
 }

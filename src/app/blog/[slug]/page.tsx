@@ -1,21 +1,18 @@
 import { notFound } from 'next/navigation';
 import { getAllPostSlugs, getPostBySlug } from '@/lib/blog';
 import { format } from 'date-fns';
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Contents } from "./contents";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
     return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
 
-export async function generateMetadata({ params }: any) {
+export async function generateMetadata({ params }: Props) {
     const { slug } = await params
     const post = await getPostBySlug(slug);
     if (!post) return {};
@@ -30,7 +27,7 @@ export async function generateMetadata({ params }: any) {
     };
 }
 
-export default async function BlogPostPage({ params }: any) {
+export default async function BlogPostPage({ params }: Props) {
     const { slug } = await params
     const post = await getPostBySlug(slug);
     if (!post) {
@@ -40,40 +37,19 @@ export default async function BlogPostPage({ params }: any) {
     const { content, frontmatter } = post;
 
     return (
-        <article className="px-8 py-6 lg:px-48 max-w-5xl mx-auto">
-            <Breadcrumb className="mb-6">
-                <BreadcrumbList className="text-xs sm:text-sm">
-                    <BreadcrumbItem>
-                        <BreadcrumbLink href="/" className="hover:text-accent">Home</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                        <BreadcrumbLink href="/blog" className="hover:text-accent">Blog</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                        <BreadcrumbPage className="text-accent">{frontmatter.title}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                </BreadcrumbList>
-            </Breadcrumb>
+        <article className="post">
             <header>
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
-                    {frontmatter.title}
-                </h1>
-                <div className="my-2 h-px w-full bg-gradient-to-r from-accent to-primary" />
-                <div className="flex justify-between">
-                    <p className='text-xs md:text-sm text-muted-foreground'>{"Naseer Ahmed Khan"}</p>
-                    <time className="block text-xs md:text-sm text-muted-foreground">
-                        {format(new Date(frontmatter.date), "do MMM yyyy")}
-                    </time>
+                <Link href="/blog"><ArrowLeft size={18} /> Blog</Link>
+                <h1>{frontmatter.title}</h1>
+                <div className="byline">
+                    <Link href="/">Naseer Ahmed Khan</Link>
+                    <time dateTime={frontmatter.date}>{format(new Date(frontmatter.date), "do MMM yyyy")}</time>
                 </div>
-
             </header>
-
-            <div className="prose prose-invert mt-6 sm:mt-8 max-w-none">
-                {content}
+            <div className="reading-layout">
+                <Contents />
+                <div className="post-body">{content}</div>
             </div>
         </article>
     );
 }
-

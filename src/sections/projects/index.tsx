@@ -1,47 +1,17 @@
-'use client'
-
-import { FC } from "react";
+import type { GithubProject } from "@/api/github";
+import { ArrowUpRight } from "lucide-react";
 import { Project } from "@/components/ui/project";
 
-
-export type GithubProject = {
-    title: string;
-    description: string | null;
-    images?: string[];
-    projectLink: string | null;
-    githubLink: string;
-    tags?: string[];
+export function ProjectsSection({ projects }: { projects: GithubProject[] }) {
+  return (
+    <section id="projects" className="collection">
+      <div className="section-heading">
+        <h2>Projects<span>.</span></h2>
+        <a href="https://github.com/naseer2426?tab=repositories">View all on GitHub <ArrowUpRight size={18} /></a>
+      </div>
+      <div className="project-grid">
+        {[...projects].sort((a, b) => b.stars - a.stars).map(project => <Project key={project.githubLink} {...project} />)}
+      </div>
+    </section>
+  );
 }
-
-export type ListProjectsResp = {
-    data?: GithubProject[];
-    error?: string;
-}
-
-export type ProjectsSectionProps = {
-    projects: GithubProject[]
-}
-const ProjectsSection: FC<ProjectsSectionProps> = (props) => {
-
-    return (
-        <>
-            <div className="p-8 flex flex-col justify-center items-center gap-8 md:gap-16">
-                <h1 className="text-4xl font-[family-name:var(--font-nunito)] font-bold">Projects</h1>
-                {props.projects.map((project, idx) => (
-                    <Project
-                        key={idx}
-                        title={project.title}
-                        description={project.description as string}
-                        images={project.images as string[]}
-                        projectLink={project.projectLink}
-                        githubLink={project.githubLink}
-                        tags={project.tags}
-                        imageFirst={idx % 2 === 0}
-                    />
-                ))}
-            </div>
-        </>
-    )
-}
-
-export { ProjectsSection }

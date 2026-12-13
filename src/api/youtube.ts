@@ -26,7 +26,8 @@ interface YouTubePlaylistResponse {
  * Fetches all videos from a YouTube playlist
  * @returns Array of video IDs that can be used with YouTube embed
  */
-export async function fetchPlaylistVideos(): Promise<string[]> {
+export async function fetchPlaylistVideos(): Promise<{ title: string; id: string }[]> {
+    if (!YOUTUBE_API_KEY) return [];
     
     try {
         const response = await fetch(
@@ -43,21 +44,12 @@ export async function fetchPlaylistVideos(): Promise<string[]> {
 
         const data: YouTubePlaylistResponse = await response.json();
         
-        // Extract video IDs from the response
-        const videoIds = data.items.map(item => item.snippet.resourceId.videoId);
-        
-        return videoIds;
+        return data.items.map(({ snippet }) => ({
+            id: snippet.resourceId.videoId,
+            title: snippet.title,
+        }));
     } catch (error) {
         console.error('Error fetching playlist videos:', error);
         return [];
     }
 }
-
-/**
- * Generates a YouTube embed URL from a video ID
- * @param videoId The YouTube video ID
- * @returns The full embed URL
- */
-export function getYouTubeEmbedUrl(videoId: string): string {
-    return `https://www.youtube.com/embed/${videoId}`;
-} 

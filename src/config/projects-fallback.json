@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Rubiks-Cube-Solver",
+    "description": "✨ A program that can help you solve any Rubik's Cube using Fredrich CFOP Algorithms.  ",
+    "projectLink": "",
+    "githubLink": "https://github.com/naseer2426/Rubiks-Cube-Solver",
+    "images": [
+      "https://raw.githubusercontent.com/naseer2426/Rubiks-Cube-Solver/master/pictures/demo.gif",
+      "https://raw.githubusercontent.com/naseer2426/Rubiks-Cube-Solver/master/pictures/demo2.gif"
+    ],
+    "stars": 15
+  },
+  {
+    "title": "Hack-Off",
+    "description": "💻 An online 1v1 hacking game where you can face off against your friends to find out who's the better coder.",
+    "projectLink": "https://naseer2426.github.io/hack-off-game/",
+    "githubLink": "https://github.com/naseer2426/Hack-Off",
+    "images": [
+      "https://raw.githubusercontent.com/naseer2426/Hack-Off/master/screenshots/home.png",
+      "https://raw.githubusercontent.com/naseer2426/Hack-Off/master/screenshots/findplayer.png",
+      "https://raw.githubusercontent.com/naseer2426/Hack-Off/master/screenshots/chooseDifficulty.png",
+      "https://raw.githubusercontent.com/naseer2426/Hack-Off/master/screenshots/Coding.png",
+      "https://raw.githubusercontent.com/naseer2426/Hack-Off/master/screenshots/playMove.png"
+    ],
+    "stars": 11
+  },
+  {
+    "title": "3D-Rendering-Tk",
+    "description": "🎇 A 3D rendering program for Tkinter",
+    "projectLink": "",
+    "githubLink": "https://github.com/naseer2426/3D-Rendering-Tk",
+    "images": [
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Program_sample_gifs/cone.gif",
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Program_sample_gifs/cube.gif",
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Proof_pics/1.JPG",
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Proof_pics/2.JPG",
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Proof_pics/3.JPG",
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Proof_pics/4.JPG",
+      "https://raw.githubusercontent.com/naseer2426/3D-Rendering-Tk/master/Proof_pics/5.JPG"
+    ],
+    "stars": 13
+  },
+  {
+    "title": "Chess-Cypher",
+    "description": "🔒 A creative method to encrypt strings onto a chess board",
+    "projectLink": "https://naseer2426.github.io/Chess-Cypher/",
+    "githubLink": "https://github.com/naseer2426/Chess-Cypher",
+    "images": [
+      "https://raw.githubusercontent.com/naseer2426/Chess-Cypher/master/images/demo.gif"
+    ],
+    "stars": 5
+  },
+  {
+    "title": "Compiler-REST-API",
+    "description": "❄️ A REST API to compiler and run code online",
+    "projectLink": "https://naseer-compiler-api.herokuapp.com/",
+    "githubLink": "https://github.com/naseer2426/Compiler-REST-API",
+    "images": [
+      "https://raw.githubusercontent.com/naseer2426/Compiler-REST-API/master/pictures/compiler.png",
+      "https://raw.githubusercontent.com/naseer2426/Compiler-REST-API/master/pictures/demo.gif"
+    ],
+    "stars": 23
+  },
+  {
+    "title": "NTUOSS-BackendWorkshop",
+    "description": "🌏 NTUOSS Web Backend workshop that deals with REST APIs, Socket-connections and MongoDB",
+    "projectLink": "https://naseer2426.github.io/Backend-Workshop/",
+    "githubLink": "https://github.com/naseer2426/NTUOSS-BackendWorkshop",
+    "images": [
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/workshop_banner.jpeg",
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/front-end.png",
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/create-project.gif",
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/mongoDB-Home.png",
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/admin-user.gif",
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/configureIP.gif",
+      "https://raw.githubusercontent.com/naseer2426/NTUOSS-BackendWorkshop/master/images/cluster.gif"
+    ],
+    "stars": 9
+  }
+]

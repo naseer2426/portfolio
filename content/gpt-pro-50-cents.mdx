@@ -3,13 +3,13 @@ title: "I pay 50 cents for ChatGPT Plus"
 date: "2025-10-22"
 description: "A deep dive into how I setup my own ChatGPT clone."
 tags: ["AI","LibreChat", "OpenRouter" ,"Self Hosting"]
-cover: "https://res.cloudinary.com/deiuynufh/image/upload/v1761147914/florian-krumm-yLDabpoCL3s-unsplash_dugxi4.jpg"
+cover: "https://media.naseer-khan.dev/portfolio/florian-krumm-yLDabpoCL3s-unsplash_dugxi4.jpg"
 ---
 
 As a devloper, I've always hated paying fixed subscription fees for tools I only use occasionally. ChatGPT Plus costs 20 USD/month no matter how much you use it. But LLMs don't really _need_ to work that way - they're built on tokens, not time. So I decided to setup a ChatGPT clone which bills me for the tokens I use.
 
 <Video
-    src={"https://res.cloudinary.com/deiuynufh/video/upload/v1761479130/demo_fast_iinmqr.mov"}
+    src={"https://media.naseer-khan.dev/portfolio/demo_fast_iinmqr.mp4"}
     playsInline={true}
     loop={true}
 />
@@ -21,7 +21,7 @@ For the chat application, I am using [LibreChat](https://www.librechat.ai/), an 
 Inspired by this [fireship video](https://youtu.be/SCIfWhAheVw?si=o7KFrN2vddWXLWzx) I decided to look into [Coolify](https://coolify.io/), an open source alternative to popular tools like Vercel, Netlify & Railway. You can link any repository to a Coolify project and it manages the container orchestration and reverse proxy configurations for you. It also supports push to deploy and automatic SSL certificate management 🎉. 
 
 <Image
-    src="https://res.cloudinary.com/deiuynufh/image/upload/v1761476291/deployments_ekkvfd.jpg"
+    src="https://media.naseer-khan.dev/portfolio/deployments_ekkvfd.jpg"
     width="1000"
     height="1000"
     alt={"deployments"}
@@ -30,7 +30,7 @@ Inspired by this [fireship video](https://youtu.be/SCIfWhAheVw?si=o7KFrN2vddWXLW
 Having setup such a lovely tool for self hosting all my side projects, I needed a way to monitor the CPU and memory utilization of all my containers. Coolify provides a very simple version of this but I wanted it to be as comprehensive as possible. So one thing led to another and I set up prometheus, cadvisor, node exporter & grafana to get real time metrics for container resource usage , I/O operations, disk utilization & even my CPU's temperature.
 
 <Image
-    src="https://res.cloudinary.com/deiuynufh/image/upload/v1761151862/prom_jy4tte.png"
+    src="https://media.naseer-khan.dev/portfolio/prom_jy4tte.png"
     width="1000"
     height="1000"
     alt={"prometheus"}
@@ -46,7 +46,7 @@ LibreChat gives you the ability to configure API tokens for some major model pro
 After I set this up, the rough architecture of my setup looked like this
 
 <Image
-    src="https://res.cloudinary.com/deiuynufh/image/upload/v1761478351/chat_architecture_xbsoha.jpg"
+    src="https://media.naseer-khan.dev/portfolio/chat_architecture_xbsoha.jpg"
     width="1000"
     height="1000"
     alt={"architecture"}
@@ -66,7 +66,7 @@ Another strategy is to divide the models' performance on popular benchmarks with
 The most ideal way to calculate this is what [artificial analysis](https://artificialanalysis.ai/) does, which is to run a bunch of popular benchmark and track the *price it cost to run the benchmark*. They then create an “intelligence per dollar” graph using this price.
 
 <Image
-    src="https://res.cloudinary.com/deiuynufh/image/upload/v1761478704/artifical_analysis_ttufts.jpg"
+    src="https://media.naseer-khan.dev/portfolio/artifical_analysis_ttufts.jpg"
     width="1000"
     height="1000"
     alt={"analysis"}
