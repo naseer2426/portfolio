@@ -59,7 +59,7 @@
 .portfolio h1 { word-spacing: .085em; font-size: min(7.4vw, 102px); margin: 22px 0 26px -.045em; }
 .portfolio :is(h1,h2) span { color: var(--portrait-blue); }
 .bio { max-width: 24em; text-wrap: balance; font-size: clamp(17px, 1.5vw, 21px); color: var(--secondary-text); line-height: 1.6; font-weight: 500; }
-.socials { display: flex; gap: 14px; margin-top: 34px; }
+.socials { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 .socials a {
   padding: 14px 22px;
   border: 1.4px solid var(--ink);
@@ -133,6 +133,8 @@
 .portfolio iframe { width: 100%; aspect-ratio: 16/9; }
 .portfolio footer { border-top: var(--rule); margin-top: 76px; padding: 32px 0; }
 @media (max-width: 1060px) {
+  .socials a { padding-inline: 15px; }
+  .socials a > svg:nth-of-type(2) { display: none; }
   .portfolio .wrap { width: 90%; }
   .interests { flex-wrap: wrap; justify-content: center; gap: 20px 30px; }
   .interests li { flex-shrink: 0; }
@@ -144,7 +146,7 @@
   .hero { grid-template-columns: 100%; gap: 30px; padding: 46px 0 32px; }
   .portfolio h1 { font-size: min(14vw, 84px); margin-block: 16px 20px; }
   .socials { margin-top: 24px; gap: 10px; }
-  .socials a { font-size: 14px; padding: 12px 16px; gap: 7px; }
+  .socials a { font-size: 14px; padding: 12px clamp(8px, 3vw, 16px); gap: 6px; }
   .portrait { width: min(100%, 420px); justify-self: center; }
   .interests { gap: 16px 20px; font-size: 13px; padding: 24px 0; }
   .interests li { gap: 6px; }
@@ -156,7 +158,8 @@
 }
 @media (max-width: 370px) {
   .masthead nav { gap: 10px; }
-  .socials a { padding-inline: 12px; }
+  .socials { gap: 6px; }
+  .socials a { padding-inline: 8px; font-size: 13px; }
   .portfolio h2 { font-size: 36px; }
 }
 

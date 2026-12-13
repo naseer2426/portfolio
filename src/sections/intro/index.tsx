@@ -1,6 +1,7 @@
 import { Cube } from "@/components/ui/cube";
 import Image from "next/image";
-import { ArrowUpRight, Atom, Box, CodeXml, Github, Linkedin, MicVocal } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Atom, BookOpen, Box, CodeXml, Github, Linkedin, MicVocal } from "lucide-react";
 import config from "@/config/config.json";
 import me from "../../../public/me.png";
 
@@ -52,6 +53,7 @@ export function IntroSection() {
             <a href="https://github.com/naseer2426" target="_blank" rel="noreferrer">
               <Github size={19} /> GitHub <ArrowUpRight size={16} />
             </a>
+            <Link href="/blog"><BookOpen size={18} /> Blog</Link>
             <a href="https://www.linkedin.com/in/naseer-ahmed-khan-ntu/" target="_blank" rel="noreferrer">
               <Linkedin size={18} /> LinkedIn <ArrowUpRight size={16} />
             </a>
