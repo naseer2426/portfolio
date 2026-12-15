@@ -20,7 +20,7 @@ function ImageProgress() {
     const { signal } = controller;
     const dismiss = () => setDismissed(true);
     const timeout = window.setTimeout(dismiss, 8000);
-    const images = Array.from(document.querySelectorAll<HTMLImageElement>(".portfolio img"));
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>(".portfolio img:not([data-skip-loader])"));
     let loaded = 0;
 
     function settled() {
@@ -29,7 +29,7 @@ function ImageProgress() {
     }
 
     for (const image of images) {
-      // Offscreen carousel slides otherwise wait for a scroll that can't happen yet.
+      // Images included in loading progress must load even while offscreen.
       image.loading = "eager";
       if (image.complete) {
         settled();

@@ -23,7 +23,7 @@ export function Project({ title, stars, description, githubLink, projectLink, im
             <CarouselItem>{cover}</CarouselItem>
             {images.map((src, i) => (
               <CarouselItem key={i}>
-                <Image src={src} alt={`${title} preview ${i + 1}`} width={720} height={450} unoptimized />
+                <Image src={src} alt={`${title} preview ${i + 1}`} width={720} height={450} loading="lazy" data-skip-loader unoptimized />
               </CarouselItem>
             ))}
           </CarouselContent>
